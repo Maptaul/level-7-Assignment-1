@@ -30,7 +30,11 @@ interface Book {
   publishedYear: number;
 }
 
-function toggleReadStatus(book: Book): Book & { isRead: boolean } {
+interface ReadableBook extends Book {
+  isRead: boolean;
+}
+
+function toggleReadStatus(book: Book): ReadableBook {
   return { ...book, isRead: true };
 }
 
